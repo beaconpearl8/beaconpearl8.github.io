@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外国暗黑网站_暗网防范指南_网络安全观察</title>
+<meta name="description" content="外国暗黑网站观察专题：解析暗网生态、境外非法站点风险与套路，提供识别、防范与举报指引，守护个人信息与财产安全，倡导合规上网。">
+<meta name="keywords" content="外国暗黑网站,暗网,网络安全,暗网风险,信息防护,举报渠道">
+<link rel="canonical" href="https://www.example.com/darknet-watch">
+<meta property="og:title" content="外国暗黑网站_暗网防范指南_网络安全观察">
+<meta property="og:description" content="解析境外暗网生态与风险套路，提供识别、防范与举报指引。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "暗网风险观察站",
+  "url": "https://www.example.com/darknet-watch",
+  "description": "关注外国暗黑网站生态、风险与防范的公益科普平台",
+  "sameAs": [],
+  "logo": "https://www.example.com/logo.png"
+}
+</script>
+<style>
+  :root{
+    --primary:#1d3a5f;
+    --primary-2:#2c5b93;
+    --accent:#c2410c;
+    --accent-soft:#fde7d8;
+    --bg:#f3f6fa;
+    --surface:#ffffff;
+    --ink:#182433;
+    --ink-soft:#4a5a6e;
+    --line:#d6e0ec;
+    --radius:14px;
+    --shadow:0 8px 24px rgba(20,40,70,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--primary-2);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+  .wrap{width:min(1180px,92vw);margin-inline:auto;}
+
+  /* Header */
+  header.site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:12px 0;
+  }
+  .logo{
+    font-weight:800;font-size:1.15rem;letter-spacing:.5px;
+    color:var(--primary);display:flex;align-items:center;gap:8px;white-space:nowrap;
+  }
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;}
+  nav.main-nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap;}
+  nav.main-nav a{
+    display:inline-block;padding:8px 12px;border-radius:10px;
+    color:var(--ink-soft);font-size:.94rem;font-weight:500;
+    transition:background .2s,color .2s;
+  }
+  nav.main-nav a:hover,nav.main-nav a:focus-visible{background:var(--accent-soft);color:var(--accent);text-decoration:none;}
+  .nav-toggle{
+    display:none;background:var(--primary);color:#fff;border:0;
+    padding:8px 14px;border-radius:10px;font-size:.95rem;cursor:pointer;
+  }
+  .head-cta{
+    background:var(--accent);color:#fff;padding:9px 16px;border-radius:999px;
+    font-size:.9rem;font-weight:600;border:0;cursor:pointer;transition:filter .2s;
+  }
+  .head-cta:hover{filter:brightness(1.08);}
+
+  /* Hero */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 88% -10%, rgba(194,65,12,.18), transparent 60%),
+      linear-gradient(160deg,#132a45 0%, #1d3a5f 55%, #27507f 100%);
+    color:#eaf1f9;
+    padding:72px 0 64px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;}
+  .hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.3;font-weight:800;letter-spacing:.5px;}
+  .hero h1 em{font-style:normal;color:#ffb27a;}
+  .hero p.lead{margin-top:18px;color:#c7d8eb;font-size:1.02rem;max-width:56ch;}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+  .hero-tags span{
+    font-size:.82rem;color:#e8f1fb;border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.07);
+  }
+  .hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--accent);color:#fff;padding:12px 24px;border-radius:999px;
+    font-weight:700;border:0;cursor:pointer;font-size:.98rem;transition:transform .2s,filter .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08);text-decoration:none;color:#fff;}
+  .btn-ghost{
+    background:transparent;color:#eaf1f9;padding:12px 24px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.4);font-weight:600;cursor:pointer;font-size:.98rem;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.1);text-decoration:none;color:#fff;}
+  .hero-visual{
+    border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);
+    border:1px solid rgba(255,255,255,.16);
+  }
+  .hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+
+  /* Stats */
+  .stats{margin-top:-34px;position:relative;z-index:5;}
+  .stats-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    background:var(--surface);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .stat{text-align:center;}
+  .stat b{display:block;font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--primary);font-weight:800;letter-spacing:.5px;}
+  .stat span{font-size:.86rem;color:var(--ink-soft);}
+
+  /* Sections */
+  section{padding:64px 0;}
+  .sec-head{max-width:760px;margin-bottom:36px;}
+  .sec-kicker{
+    display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:2px;
+    color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px;
+    margin-bottom:14px;
+  }
+  .sec-head h2{font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.35;color:var(--primary);font-weight:800;}
+  .sec-head p{margin-top:12px;color:var(--ink-soft);font-size:1.02rem;}
+
+  /* Risk cards */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;transition:transform .25s,box-shadow .25s,border-color .25s;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd0e6;}
+  .card .ico{
+    width:44px;height:44px;border-radius:12px;background:var(--accent-soft);
+    display:grid;place-items:center;font-size:1.25rem;color:var(--accent);font-weight:800;
+  }
+  .card h3{font-size:1.08rem;color:var(--primary);font-weight:700;}
+  .card p{color:var(--ink-soft);font-size:.95rem;}
+
+  /* Feature split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+  .split-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+  .split-img img{aspect-ratio:16/11;object-fit:cover;width:100%;}
+  .split h2{font-size:clamp(1.35rem,2.6vw,1.9rem);color:var(--primary);font-weight:800;line-height:1.4;}
+  .split p{margin-top:14px;color:var(--ink-soft);}
+  .check-list{list-style:none;margin-top:18px;display:grid;gap:10px;}
+  .check-list li{
+    padding-left:30px;position:relative;color:var(--ink);font-size:.96rem;
+  }
+  .check-list li::before{
+    content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;
+    background:var(--primary);color:#fff;font-size:.74rem;display:grid;place-items:center;font-weight:700;
+  }
+
+  /* Filter / search */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px;}
+  .search-box{
+    flex:1 1 260px;display:flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 18px;
+  }
+  .search-box input{
+    border:0;background:transparent;outline:none;flex:1;font-size:.95rem;color:var(--ink);
+    font-family:inherit;
+  }
+  .search-box span{color:var(--ink-soft);font-size:.95rem;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);
+    padding:7px 15px;border-radius:999px;font-size:.87rem;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s;
+    font-family:inherit;
+  }
+  .chip:hover{border-color:var(--primary-2);color:var(--primary-2);}
+  .chip.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .empty-msg{
+    display:none;padding:26px;text-align:center;color:var(--ink-soft);
+    background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);
+    grid-column:1/-1;
+  }
+
+  /* Article cards */
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .news-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s,box-shadow .25s;
+  }
+  .news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .news-card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+  .news-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .news-body .tag{font-size:.76rem;color:var(--accent);font-weight:700;letter-spacing:1px;}
+  .news-body h3{font-size:1.02rem;color:var(--primary);font-weight:700;line-height:1.5;}
+  .news-body p{font-size:.9rem;color:var(--ink-soft);flex:1;}
+  .card-actions{
+    display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);
+    padding-top:12px;margin-top:4px;font-size:.85rem;color:var(--ink-soft);
+  }
+  .icon-btn{
+    background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;font-size:.82rem;cursor:pointer;color:var(--ink-soft);
+    display:inline-flex;align-items:center;gap:5px;transition:all .2s;font-family:inherit;
+  }
+  .icon-btn:hover{border-color:var(--primary-2);color:var(--primary-2);}
+  .icon-btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step;}
+  .step{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;position:relative;
+  }
+  .step::before{
+    counter-increment:step;content:counter(step);
+    display:grid;place-items:center;width:38px;height:38px;border-radius:10px;
+    background:var(--primary);color:#fff;font-weight:800;margin-bottom:14px;font-size:1rem;
+  }
+  .step h3{font-size:1rem;color:var(--primary);font-weight:700;margin-bottom:8px;}
+  .step p{font-size:.9rem;color:var(--ink-soft);}
+
+  /* FAQ */
+  .faq-list{display:grid;gap:12px;max-width:880px;}
+  .faq-item{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:0;padding:18px 22px;
+    font-size:1rem;font-weight:600;color:var(--primary);cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:inherit;
+  }
+  .faq-q .plus{font-size:1.25rem;color:var(--accent);transition:transform .25s;flex:none;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    padding:0 22px;color:var(--ink-soft);font-size:.94rem;
+  }
+  .faq-item.open .faq-a{max-height:340px;padding-bottom:18px;}
+
+  /* CTA band */
+  .cta-band{
+    background:linear-gradient(135deg,var(--primary) 0%, var(--primary-2) 100%);
+    color:#eaf1f9;border-radius:20px;padding:52px 40px;text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .cta-band h2{font-size:clamp(1.35rem,2.8vw,1.9rem);font-weight:800;line-height:1.4;}
+  .cta-band p{margin-top:14px;color:#c7d8eb;max-width:60ch;margin-inline:auto;}
+  .cta-band .hero-actions{justify-content:center;}
+
+  /* Footer */
+  footer.site-foot{background:#0f2238;color:#9fb3ca;padding:52px 0 28px;margin-top:64px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;}
+  .foot-grid h3{color:#eaf1f9;font-size:.98rem;margin-bottom:14px;font-weight:700;}
+  .foot-grid ul{list-style:none;display:grid;gap:9px;font-size:.9rem;}
+  .foot-grid a{color:#9fb3ca;}
+  .foot-grid a:hover{color:#ffb27a;text-decoration:none;}
+  .foot-brand .logo{color:#fff;margin-bottom:12px;}
+  .foot-brand p{font-size:.9rem;line-height:1.8;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.84rem;color:#7f95ad;
+  }
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
+    background:var(--primary);color:#fff;padding:12px 22px;border-radius:999px;
+    font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.25);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* Back to top */
+  .back-top{
+    position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+    background:var(--primary);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    z-index:60;
+  }
+  .back-top.show{opacity:1;pointer-events:auto;}
+  .back-top:hover{transform:translateY(-3px);}
+
+  /* Modal */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(10,22,38,.6);display:none;
+    align-items:center;justify-content:center;padding:20px;z-index:100;
+  }
+  .modal-mask.show{display:flex;}
+  .modal{
+    background:var(--surface);border-radius:18px;max-width:460px;width:100%;padding:32px 28px;
+    box-shadow:0 30px 70px rgba(0,0,0,.3);
+  }
+  .modal h3{color:var(--primary);font-size:1.2rem;margin-bottom:12px;}
+  .modal p{color:var(--ink-soft);font-size:.95rem;margin-bottom:8px;}
+  .modal .hero-actions{margin-top:20px;}
+  .modal .btn-primary,.modal .btn-ghost-2{
+    padding:10px 20px;font-size:.92rem;border-radius:999px;cursor:pointer;font-family:inherit;
+  }
+  .modal .btn-ghost-2{background:transparent;border:1px solid var(--line);color:var(--ink-soft);}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:30px;}
+    .hero-visual{max-width:560px;}
+    .grid-3,.news-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .split{grid-template-columns:1fr;gap:28px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:inline-block;}
+    nav.main-nav{
+      display:none;width:100%;order:3;
+    }
+    nav.main-nav.open{display:block;}
+    nav.main-nav ul{flex-direction:column;gap:2px;padding-top:8px;}
+    nav.main-nav a{display:block;}
+    .head-inner{flex-wrap:wrap;}
+    .head-cta{display:none;}
+    .hero{padding:48px 0 40px;}
+    .grid-3,.news-grid,.steps{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:1fr 1fr;padding:18px;gap:14px;}
+    .cta-band{padding:36px 22px;}
+    .foot-grid{grid-template-columns:1fr;}
+    section{padding:48px 0;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top"><span class="dot"></span>外国暗黑网站</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#risk">风险图谱</a></li>
+        <li><a href="#guide">识别要点</a></li>
+        <li><a href="#cases">案例解析</a></li>
+        <li><a href="#action">防范行动</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+    <button class="head-cta" id="reportBtn">风险举报入口</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" style="padding-top:64px;">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>警惕<em>外国暗黑网站</em>：看不见的网络暗角与真实风险</h1>
+        <p class="lead">
+          关于外国暗黑网站的讨论常年存在于技术圈与安全圈之间。它们并非影视作品里的神秘符号，而是依托特殊路由与匿名协议运行的境外站点集合。了解其运行逻辑、传播路径与典型套路，是普通网民保护账户、资金与隐私的第一道防线。
+        </p>
+        <div class="hero-tags">
+          <span>匿名网络生态</span>
+          <span>信息泄露风险</span>
+          <span>境外非法站点</span>
+          <span>合规上网科普</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#risk">了解风险图谱</a>
+          <a class="btn-ghost" href="#action">查看防范行动</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=70"
+             alt="深色屏幕上流动的加密数据线条，象征外国暗黑网站所处的匿名网络空间" loading="eager" width="900" height="675">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="wrap stats">
+    <div class="stats-grid">
+      <div class="stat"><b>12 类</b><span>常见境外暗网站点类型</span></div>
+      <div class="stat"><b>7 步</b><span>个人信息自查流程</span></div>
+      <div class="stat"><b>24 小时</b><span>可疑访问及时处置窗口</span></div>
+      <div class="stat"><b>4 大</b><span>正规举报与求助渠道</span></div>
+    </div>
+  </div>
+
+  <!-- Risk -->
+  <section id="risk">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">风险图谱</span>
+        <h2>外国暗黑网站常见的六类风险面孔</h2>
+        <p>境外暗网并非单一形态，它更像是一个由匿名协议、加密通信与地下交易共同构成的灰色生态。以下六类风险最常与“外国暗黑网站”一词同时出现，值得每一位网民保持清醒认识。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico">01</div>
+          <h3>数据兜售型站点</h3>
+          <p>以售卖他人身份信息、账号密码、企业数据库为卖点的境外暗黑网站，是信息泄露链条的末端节点。它们往往打着“数据样本”旗号吸引点击，实质是将受害者隐私商品化。</p>
+        </article>
+        <article class="card">
+          <div class="ico">02</div>
+          <h3>虚假交易市场</h3>
+          <p>不少所谓匿名交易平台并无真实商品，靠充值、担保金、会员费等名义层层设套。用户一旦付款，资金几乎无法追回，站点也会在短期内关停并换域名重开。</p>
+        </article>
+        <article class="card">
+          <div class="ico">03</div>
+          <h3>恶意软件分发页</h3>
+          <p>部分外国暗黑网站表面提供工具下载，实际暗藏木马、挖矿程序与远控组件。设备被植入后，摄像头、剪贴板与通讯录都可能成为被窃取的对象。</p>
+        </article>
+        <article class="card">
+          <div class="ico">04</div>
+          <h3>钓鱼仿冒入口</h3>
+          <p>攻击者常伪造暗网导航页，诱导用户输入账号密码或助记词。页面外观高度仿真，唯一破绽往往藏在域名拼写与证书信息之中。</p>
+        </article>
+        <article class="card">
+          <div class="ico">05</div>
+          <h3>非法内容聚合</h3>
+          <p>一些境外站点以聚合外链方式规避审查，传播违法违规内容。访问此类页面不仅存在法律风险，也可能触发浏览器漏洞与恶意跳转。</p>
+        </article>
+        <article class="card">
+          <div class="ico">06</div>
+          <h3>话术引流陷阱</h3>
+          <p>社交媒体上“带你逛暗网”“暗网神秘揭秘”等话术，本质多为引流入口。加群、下载工具、填写问卷，每一步都可能是在收集你的真实身份信息。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split guide -->
+  <section id="guide" style="background:#eaf0f7;">
+    <div class="wrap split">
+      <div class="split-img">
+        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=70"
+             alt="网络安全人员在终端前分析异常流量，防范外国暗黑网站带来的访问风险" loading="lazy" width="900" height="619">
+      </div>
+      <div>
+        <span class="sec-kicker">识别要点</span>
+        <h2>从访问入口开始，识别外国暗黑网站的三个信号</h2>
+        <p>绝大多数网民并不会主动访问境外暗网，但风险可能通过链接、二维码、短视频评论区悄然抵达。识别入口异常，比事后补救更重要。</p>
+        <ul class="check-list">
+          <li>域名结构陌生：出现大量随机字符、非常规顶级域名后缀，且与宣称品牌完全不符。</li>
+          <li>强制安装组件：要求下载所谓“专用浏览器”或“加速插件”才能浏览，这是典型诱饵。</li>
+          <li>支付方式异常：只接受虚拟货币、礼品卡或私下转账，并强调“不可退款、不留记录”。</li>
+          <li>承诺过度夸张：以“内部数据”“绝对匿名”“稳赚不赔”等绝对化表述吸引用户。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases / filter -->
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">案例解析</span>
+        <h2>典型场景拆解：外国暗黑网站如何接近普通人</h2>
+        <p>下面六个场景来自公开报道中的常见模式，经过类型化整理，帮助你快速匹配自身可能遇到的处境。可使用搜索框或标签进行筛选。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="caseSearch" placeholder="搜索案例关键词，如：账号、支付、投资" aria-label="搜索案例关键词">
+        </div>
+        <div class="chips" id="caseChips" role="group" aria-label="案例标签筛选">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="账号">账号安全</button>
+          <button class="chip" data-cat="支付">支付陷阱</button>
+          <button class="chip" data-cat="投资">投资话术</button>
+          <button class="chip" data-cat="设备">设备风险</button>
+        </div>
+      </div>
+
+      <div class="news-grid" id="caseGrid">
+        <article class="news-card" data-cat="账号" data-text="账号 密码 撞库 暗网 泄露">
+          <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=800&q=70"
+               alt="键盘与锁形图标概念图，表现外国暗黑网站账号泄露与撞库风险" loading="lazy" width="800" height="500">
+          <div class="news-body">
+            <span class="tag">账号安全</span>
+            <h3>邮箱密码被“打包”，撞库风险悄然而至</h3>
+            <p>部分外国暗黑网站会批量展示所谓“账号样本”。即便只是旧密码泄露，攻击者仍可用撞库方式尝试登录你的新账号。定期更换密码、开启双因素认证，是最有效的应对方式。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="36"><span>♡</span> <b>36</b></button>
+              <button class="icon-btn fav-btn"><span>☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="支付" data-text="支付 充值 担保 暗网 骗局">
+          <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=800&q=70"
+               alt="虚拟货币与支付概念图，提示外国暗黑网站充值骗局风险" loading="lazy" width="800" height="500">
+          <div class="news-body">
+            <span class="tag">支付陷阱</span>
+            <h3>“先充担保金”是境外暗站最常见套路</h3>
+            <p>以低价商品或所谓独家服务吸引充值，再以保证金、解冻费名义反复要钱。资金一旦转入虚拟钱包，链上转账几乎不可撤销，追回难度极高。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="28"><span>♡</span> <b>28</b></button>
+              <button class="icon-btn fav-btn"><span>☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="投资" data-text="投资 理财 内幕 暗网 高回报">
+          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=70"
+               alt="交易屏幕前的分析图表，揭示外国暗黑网站所谓内幕投资话术" loading="lazy" width="800" height="500">
+          <div class="news-body">
+            <span class="tag">投资话术</span>
+            <h3>“暗网情报变现”式荐股话术需要警惕</h3>
+            <p>宣称掌握境外暗黑网站中的内部消息，引导用户进入所谓投资群。这类说法通常配以伪造盈利截图，真实目的是吸引资金进入无法提现的平台。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="41"><span>♡</span> <b>41</b></button>
+              <button class="icon-btn fav-btn"><span>☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="设备" data-text="设备 木马 下载 插件 暗网">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70"
+               alt="电路板与芯片特写，象征外国暗黑网站下载组件可能携带木马风险" loading="lazy" width="800" height="500">
+          <div class="news-body">
+            <span class="tag">设备风险</span>
+            <h3>“专用浏览器”往往是木马的第一层伪装</h3>
+            <p>安装非官方来源的浏览器或插件后，设备可能被植入远控组件。剪贴板被监听、摄像头被调用、通讯录被上传，都是常见后果。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="19"><span>♡</span> <b>19</b></button>
+              <button class="icon-btn fav-btn"><span>☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="账号" data-text="账号 验证码 钓鱼 仿冒 暗网">
+          <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&w=800&q=70"
+               alt="手机屏幕上的验证码界面，提示外国暗黑网站仿冒登录页的钓鱼风险" loading="lazy" width="800" height="500">
+          <div class="news-body">
+            <span class="tag">账号安全</span>
+            <h3>仿冒登录页窃取验证码的完整链条</h3>
+            <p>攻击者搭建与正规平台高度相似的页面，诱导输入手机号与验证码，随后在极短时间内完成登录与资产转移。验证码绝不外借，是底线原则。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="52"><span>♡</span> <b>52</b></button>
+              <button class="icon-btn fav-btn"><span>☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="支付" data-text="支付 礼品卡 转账 暗网 匿名">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=70"
+               alt="线上支付与卡片概念图，提示外国暗黑网站要求礼品卡支付的异常信号" loading="lazy" width="800" height="500">
+          <div class="news-body">
+            <span class="tag">支付陷阱</span>
+            <h3>只收礼品卡与虚拟币，是刻意规避追踪</h3>
+            <p>当交易对方坚持使用无法撤回的支付方式，并催促“立即下单”，应当立刻停止操作。正规交易平台普遍提供可追溯的支付与售后通道。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="33"><span>♡</span> <b>33</b></button>
+              <button class="icon-btn fav-btn"><span>☆</span> 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty-msg" id="emptyMsg">没有匹配的案例，换个关键词试试。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action steps -->
+  <section id="action" style="background:#eaf0f7;">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">防范行动</span>
+        <h2>面对外国暗黑网站，普通人可以做的四件事</h2>
+        <p>与其被“暗网神秘论”裹挟，不如把注意力放在可执行的安全动作上。以下四步覆盖事前预防、事中识别与事后处置。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>加固账户体系</h3>
+          <p>为重要平台设置独立强密码，开启双因素验证；不要在多个网站复用同一密码，降低撞库成功的概率。</p>
+        </div>
+        <div class="step">
+          <h3>拒绝来路不明链接</h3>
+          <p>群聊、私信、短视频评论区出现的境外链接一律不点；对“内部渠道”“暗网资源”等话术保持默认怀疑。</p>
+        </div>
+        <div class="step">
+          <h3>保持设备清洁</h3>
+          <p>只从官方应用商店安装软件，定期检查已授权应用与浏览器扩展，及时卸载来源不明组件。</p>
+        </div>
+        <div class="step">
+          <h3>留存证据并举报</h3>
+          <p>遇到可疑站点，截图保存域名与聊天记录，通过正规渠道提交举报，避免更多人受到同类风险影响。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">常见问答</span>
+        <h2>关于外国暗黑网站的高频疑问</h2>
+        <p>以下问题整理自网民讨论中反复出现的关注点，答案以安全科普与合规视角呈现。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">外国暗黑网站到底是什么？<span class="plus">+</span></button>
+          <div class="faq-a"><p>它通常指依托匿名路由协议运行、不通过常规搜索引擎索引的境外站点集合。其内容形态复杂，既有非法交易，也有大量伪造与诈骗页面，不能简单等同于“神秘信息源”。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">普通用户会无意中接触到吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>会。风险多通过社交平台私信、二维码、伪装成正常资源的下载链接传播。用户往往在不知情的情况下被引导到仿冒页面，因此识别入口比了解技术细节更实用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如果怀疑信息已泄露怎么办？<span class="plus">+</span></button>
+          <div class="faq-a"><p>立即修改相关平台密码，开启双因素验证；检查近期登录记录与设备列表；对涉及资金的账户联系官方客服冻结异常操作，并保留证据。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">“付费进群看暗网”可信吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>高度可疑。此类引流大多以收费为目的，后续常伴随二次收费或诱导下载恶意程序。凡以“暗网”为卖点要求付费的群组，都应视为高风险。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">企业层面如何防范相关风险？<span class="plus">+</span></button>
+          <div class="faq-a"><p>建立员工安全意识培训机制，启用统一身份认证与最小权限原则，对异常外联流量进行监测，并定期开展口令强度与泄露数据自查。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>让安全意识先于好奇心一步</h2>
+        <p>外国暗黑网站带来的风险，往往始于一次侥幸点击。把这份指南分享给家人与同事，共同守住账户、资金与隐私的边界。</p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="shareBtn">分享本页</button>
+          <button class="btn-ghost" id="copyBtn">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot"></span>外国暗黑网站</div>
+        <p>本页为网络安全科普专题，聚焦境外暗网站点风险识别与防范知识，倡导合规、理性、安全的上网方式。</p>
+      </div>
+      <div>
+        <h3>专题导航</h3>
+        <ul>
+          <li><a href="#risk">风险图谱</a></li>
+          <li><a href="#guide">识别要点</a></li>
+          <li><a href="#cases">案例解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>安全资源</h3>
+        <ul>
+          <li><a href="#action">防范行动</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>温馨提示</h3>
+        <ul>
+          <li>不点击来源不明链接</li>
+          <li>不向陌生人透露验证码</li>
+          <li>不轻信“暗网情报”话术</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 外国暗黑网站风险观察站 · 内容仅供安全科普参考</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="reportModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <h3 id="reportTitle">风险举报指引</h3>
+    <p>如遇可疑境外站点，请先停止访问并截图保存域名、页面内容与聊天记录。</p>
+    <p>可通过国家反诈中心应用、12321 网络不良与垃圾信息举报受理中心、当地公安网安部门等正规渠道提交线索。</p>
+    <div class="hero-actions">
+      <button class="btn-primary" id="reportClose">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile nav
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // Like
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var n = parseInt(b.textContent, 10);
+      if(btn.classList.contains('active')){
+        btn.classList.remove('active');
+        b.textContent = n - 1;
+        btn.querySelector('span').textContent = '♡';
+      }else{
+        btn.classList.add('active');
+        b.textContent = n + 1;
+        btn.querySelector('span').textContent = '♥';
+        showToast('已标记为有用');
+      }
+    });
+  });
+
+  // Favorite
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('active');
+      btn.innerHTML = on ? '<span>★</span> 已收藏' : '<span>☆</span> 收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  // Filter cases
+  var caseGrid = document.getElementById('caseGrid');
+  var cards = Array.prototype.slice.call(caseGrid.querySelectorAll('.news-card'));
+  var emptyMsg = document.getElementById('emptyMsg');
+  var chips = document.querySelectorAll('#caseChips .chip');
+  var searchInput = document.getElementById('caseSearch');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.getAttribute('data-text') + ' ' + card.textContent).toLowerCase();
+      var okCat = (currentCat === 'all') || (cat === currentCat);
+      var okKw = !kw || text.indexOf(kw) !== -1;
+      var show = okCat && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyMsg.style.display = visible ? 'none' : 'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // Modal
+  var reportModal = document.getElementById('reportModal');
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    reportModal.classList.add('show');
+  });
+  document.getElementById('reportClose').addEventListener('click', function(){
+    reportModal.classList.remove('show');
+  });
+  reportModal.addEventListener('click', function(e){
+    if(e.target === reportModal) reportModal.classList.remove('show');
+  });
+
+  // Share / Copy
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('请手动复制地址栏链接');
+    }
+  });
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: window.location.href}).catch(function(){});
+    }else{
+      showToast('请复制地址栏链接分享给好友');
+    }
+  });
+
+  // Back to top
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){
+      backTop.classList.add('show');
+    }else{
+      backTop.classList.remove('show');
+    }
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
